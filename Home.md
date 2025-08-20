@@ -1,35 +1,30 @@
 # CMD ASM Cheat Sheet
 
+Structured Minecraft command system using command blocks. Supports **scoreboards, storage, entities, labels, flow, sleeps, and JSON evaluation**.
+
+---
+
 ## Headers
 
-| Header                  | Description                         |
-|-------------------------|-------------------------------------|
-| `.head SB_OBJ <name>`    | Runtime scoreboard objective        |
-| `.head SB_PREFIX <prefix>` | Optional scoreboard prefix         |
-| `.head SB_SUFFIX <suffix>` | Optional scoreboard suffix         |
-| `.head STORAGE <namespace>` | Required storage namespace        |
-| `.head STORAGE_PATH <path>` | Storage path                      |
-| `.head ENTITY <uuid|RANDOM>` | Required entity                  |
-| `.head EVAL_ENTITY <uuid>` | Entity for `.eval`                |
+| Header                     | Required                  | Description |
+|-----------------------------|--------------------------|-------------|
+| `.head SB_OBJ <name>`        | ✅ Yes                   | Runtime scoreboard (removed after execution) |
+| `.head SB_PREFIX <prefix>`   | ❌ No                    | Optional scoreboard prefix |
+| `.head SB_SUFFIX <suffix>`   | ❌ No                    | Optional scoreboard suffix |
+| `.head STORAGE <namespace>`  | ✅ Yes                   | Storage namespace |
+| `.head STORAGE_PATH <path>`  | ❌ No                    | Storage path for data |
+| `.head ENTITY <uuid|RANDOM>` | ✅ Yes                   | Entity UUID used in commands |
+| `.head EVAL_ENTITY <uuid>`   | ✅ If using `.eval`      | Entity used to flatten JSON |
 
-## Labels
+**Examples:**
 
-| Label      | Description               |
-|------------|---------------------------|
-| `@label`    | Define a label            |
+```mcfunction
+.head SB_OBJ objectiveName
+.head SB_PREFIX prefix
+.head SB_SUFFIX suffix
 
-## Flow
+.head STORAGE myNamespace
+.head STORAGE_PATH data.path
 
-| Command                   | Description |
-|----------------------------|-------------|
-| `.jump <label> [condition]` | Jump to label (optional condition) |
-| `.call <label>`             | Call label (use `.ret` to return) |
-| `.ret`                      | Return from `.call` |
-| `.sleep <ticks>`            | Wait a number of ticks |
-| `.sleep (command)`          | Wait for ticks returned from a command |
-| `.eval '<json>'`            | Flatten JSON text into a command |
-
-## Notes
-
-- Lines **not starting with `.`** are raw Minecraft commands  
-- Leading whitespace is allowed
+.head ENTITY RANDOM
+.head EVAL_ENTITY RANDOM
